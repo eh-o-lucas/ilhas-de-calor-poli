@@ -28,6 +28,7 @@ brazil,			% idioma principal do documento
 \usepackage{microtype}
 \usepackage{siunitx}
 \usepackage{booktabs}
+\usepackage{pdfpages}
 \sisetup{output-decimal-marker={,}, range-phrase={~a~}, range-units=single, group-digits=false}
 
 % Pendências visíveis (em vermelho) para não esquecer nada antes da entrega
@@ -77,10 +78,10 @@ brazil,			% idioma principal do documento
 		\uppercase {
 			Ana Luiza Cislinsky \\
 			Lucas de Oliveira Ferreira \\
-			Milena Silva
+			Milena de Fatima Silva
 		}
 		\vspace{2.5cm}
-
+		
 		
 		\vspace{3cm}
 		\uppercase{Temperatura de superfície no campus Politécnico: comparação entre fragmento florestal e áreas antropizadas com imagem Landsat}
@@ -130,9 +131,9 @@ brazil,			% idioma principal do documento
 	\chapter{Introdução}
 	
 	A lei da condução térmica demonstra que diferentes materiais possuem capacidades distintas de conduzir o calor \cite{halliday}. Sob essa visão, a distribuição da temperatura nas superfícies terrestres não acontece de forma homogênea, uma vez que materiais distintos interagem de diferentes maneiras com a energia. Portanto, áreas urbanas tendem a alterar o microclima, uma vez que as construções impermeáveis das cidades retêm muito calor \cite{ribeiro2016clima}. Em contraste, ambientes com cobertura vegetal armazenam menos calor, oferecem sombra e autorregulam-se por meio da evapotranspiração, gerando um maior conforto térmico. 
-
+	
 	A partir dos princípios da termodinâmica conseguimos analisar, comparar e compreender essas diferenças. Ao compararmos as temperaturas em diferentes ambientes conseguimos compreender o compartimento térmico divergente. Assim, este trabalho teve como objetivo comparar a temperatura de superfície de fragmentos florestais e áreas antropizadas no Campus Politécnico da Universidade Federal do Paraná (UFPR), em Curitiba, utilizando dados do satélite Landsat. Adicionalmente, buscou-se relacionar as diferenças observadas aos processos de transferência de calor e ao balanço de energia da superfície, discutindo a contribuição dos conceitos da termodinâmica para a compreensão das condições térmicas do ambiente.
-
+	
 	
 	\chapter{Fundamentação teórica}
 	
@@ -144,7 +145,7 @@ brazil,			% idioma principal do documento
 	
 	O calor se transfere de três maneiras \cite{halliday}. Na condução, a energia passa de uma região a outra de um material por colisões entre suas partículas, como o calor que penetra no solo. A taxa de transferência de energia por uma placa de área $A$ e espessura $L$, com faces às temperaturas $T_Q$ e $T_F$ ($T_Q > T_F$), é
 	
-		\begin{equation}
+	\begin{equation}
 		P_{\mathrm{cond}} = k \, A \, \frac{T_Q - T_F}{L},
 	\end{equation}
 	
@@ -192,7 +193,7 @@ brazil,			% idioma principal do documento
 	
 	\section{Calor sensível e calor latente}
 	
-		
+	
 	Quando o calor absorvido por um corpo muda sua temperatura, tem-se \cite{halliday}:
 	
 	\begin{equation}
@@ -227,7 +228,7 @@ brazil,			% idioma principal do documento
 	
 	A primeira lei da termodinâmica, $\Delta E_{\mathrm{int}} = Q - W$, expressa a conservação de energia \cite{halliday}. Em uma superfície muito fina, a variação de energia interna é desprezível ($\Delta E_{\mathrm{int}} \approx 0$), de modo que a energia que chega é igual à que sai. Isso resulta no balanço de energia, em que o saldo de radiação recebido se distribui entre aquecimento do ar, evaporação e aquecimento do solo:
 	
-		
+	
 	\begin{equation}
 		R_n = H + LE + G, \label{eq:balanco}
 	\end{equation}
@@ -273,7 +274,7 @@ brazil,			% idioma principal do documento
 	
 	Para comparar a superfície com o ar, calculou-se a diferença:
 	
-		\begin{equation}
+	\begin{equation}
 		\Delta T = T_{\text{superfície}} - T_{\text{ar}},
 	\end{equation}
 	
@@ -405,13 +406,46 @@ brazil,			% idioma principal do documento
 	
 	O Projeto Nimbus é um exemplo próximo. Vinculado ao Laboratório de Climatologia (LaboClima) da UFPR, tem como finalidade mostrar a importância da observação meteorológica para a sociedade. Para isso, organiza visitas guiadas ao campus Politécnico, em que estudantes de Curitiba e região metropolitana conhecem uma estação meteorológica e participam de atividades educativas e lúdicas conduzidas por monitores. Desde 2022, o projeto também realiza aulas, palestras e oficinas em escolas \cite{nimbus}.
 	
-	Os resultados deste relatório podem ser traduzidos em uma atividade curta para esse público. A proposta, ainda não aplicada, tem três passos: (i) medir, com um termômetro infravermelho, a temperatura de superfície da grama, da sombra de uma árvore, do concreto e do asfalto, e compará-la com a temperatura do ar registrada pela estação; (ii) mostrar o mapa de satélite do campus e pedir que os participantes identifiquem onde estão as áreas mais quentes e por quê; (iii) discutir o que a comunidade pode fazer para reduzir o calor urbano, como ampliar a arborização e manter áreas permeáveis e vegetadas. A atividade usa as ideias da fundamentação teórica sem equações: a vegetação ajuda a refrescar o ambiente porque a água que evapora consome energia, e materiais escuros e impermeáveis absorvem e guardam calor. O termômetro infravermelho também depende da emissividade do material (Seção~\ref{sec:transferencia}), o que permite discutir como a medida é feita.
+	Os resultados deste relatório motivam uma proposta de atividade para esse público, pensada inicialmente para estudantes do 6\textsuperscript{o} ao 9\textsuperscript{o} ano e ainda não aplicada. Ela complementa a visita à estação meteorológica: a visita está prevista das 13h30 às 14h30, e a investigação de campo, das 14h30 às 15h30. A estação vem primeiro, reservando para depois a parte mais ativa da programação.
+	
+	Após uma pausa, os participantes, em grupos, ordenam quatro condições da mais quente à menos quente e marcam os lugares que consideram mais quentes e mais frescos em um mapa grande do campus, sem as informações de temperatura, também gerada neste trabalho. Em seguida, acompanhados de monitores, percorrem quatro áreas próximas, cada uma representando uma condição: sombra de árvore em um jardim/arboreto com árvores nativas no setor de Ciências Biológicas, grama ao sol no gramado, asfalto ao sol no estacionamento e concreto ao sol na praça central.
+	
+	Em cada área, são feitas três leituras com um termômetro infravermelho. O monitor registra os valores, o horário e a temperatura do ar da estação no momento correspondente. Como a leitura infravermelha depende da emissividade do material (Seção~\ref{sec:transferencia}), o protocolo prevê o uso, nos aparelhos ajustáveis, de um valor próximo de \num{0,95}, além de distância e ângulo padronizados. Depois do percurso, os resultados são anotados e comparados com as previsões e com a temperatura do ar. Em seguida, é mostrado o mapa de temperatura de superfície gerado neste trabalho (Figura~\ref{fig:mapa}), para comparação com as previsões e as medições. Essa comparação considera os padrões espaciais, e não a coincidência dos valores, pois o mapa se baseia em uma imagem de 12/04/2026, às 10h17, com pixels de \SI{30}{\metre} no produto distribuído, enquanto as medições de campo são feitas em pontos específicos e em outro momento. Na discussão final, cada grupo propõe uma ação para reduzir o calor no campus, indica o local no mapa e justifica a escolha. Podem ser debatidas a arborização, a manutenção de áreas permeáveis e vegetadas e o uso de superfícies claras, considerando que pisos claros também podem causar ofuscamento e refletir radiação sobre os pedestres.
+	
+	A atividade aborda ideias da fundamentação teórica sem equações, como o sombreamento, o consumo de energia na evaporação da água e as diferenças entre materiais na absorção e no armazenamento de energia. Trata-se de uma investigação exploratória: como cada condição é medida em um local e em um horário diferentes, as diferenças observadas não podem ser atribuídas apenas ao tipo de cobertura ou à sombra. As medições também não reproduzem a análise por satélite apresentada neste relatório, pois diferem dela em data, horário, escala espacial e locais amostrados, nem demonstram, sozinhas, a existência de uma ilha de calor urbana.
+	
+	Para avaliar a aprendizagem, propõe-se um questionário de seis questões  sobre a medição das temperaturas do ar e da superfície, o efeito das árvores, as ilhas de calor urbanas e ações para reduzir o calor. Em cada grupo, uma criança sorteada responde sozinha às mesmas questões às 13h30, antes da visita, e novamente ao final, com um código no lugar do nome. A comparação indica a mudança nas respostas das crianças sorteadas após o conjunto formado pela visita e pela atividade de campo. Com sorteio aleatório, aplicação repetida em várias visitas e uma análise que considere o tamanho dos grupos, as perdas e o agrupamento por visita, será possível estimar a mudança média entre os participantes. Essa estimativa tem ressalvas, pois a criança sorteada, por conhecer previamente as questões, pode prestar mais atenção a esses temas que os colegas. Além disso, sem um grupo de comparação, não se pode atribuir a mudança exclusivamente à programação.
+	
+	\chapter{Conclusão}
+	
+	Este trabalho comparou a temperatura de superfície de fragmentos florestais e de áreas antropizadas no campus Politécnico da UFPR, usando uma imagem Landsat 8-9 de 12 de abril de 2026. A temperatura média foi de 26,61 \textsuperscript{o}C nos fragmentos florestais e de 30,48 \textsuperscript{o}C nas áreas antropizadas, uma diferença de 3,87 \textsuperscript{o}C. Em relação ao ar, que estava a 22,0 \textsuperscript{o}C, a superfície ficou 4,61 \textsuperscript{o}C mais quente na floresta e 8,48 \textsuperscript{o}C mais quente nas áreas antropizadas.
+	
+	Essa diferença pode ser explicada pelo balanço de energia da superfície. Nas áreas antropizadas, as superfícies impermeáveis e com pouca água limitam a evaporação, então mais energia vai para o aquecimento do ar e do solo. Nos fragmentos florestais, parte da energia é gasta na evapotranspiração e a sombra das árvores reduz o aquecimento do solo. Como os fluxos de energia não foram medidos, os resultados mostram que a diferença é compatível com esses conceitos, mas não comprovam a divisão de energia em cada área.
+	
+	O estudo teve limitações, como o uso de uma única imagem e de uma única estação meteorológica, além dos pixels de 30 m, que podem misturar floresta e áreas construídas nas bordas. Trabalhos futuros poderiam usar mais imagens, de épocas diferentes, e medições em campo.
+	
+	Assim, conceitos de Física II, como transferência de calor, calor latente e conservação de energia, ajudam a entender por que a vegetação deixa o ambiente mais fresco. Esse resultado pode ser levado para comunidade por meio de atividades de extensão, como a proposta feita com o Projeto Nimbus.
+	
 	
 	% ----------------------------------------------------------
 	% ELEMENTOS PÓS-TEXTUAIS
 	% ----------------------------------------------------------
 	\postextual
 	\pagebreak
+	
+	\begin{apendicesenv}
+		\includepdf[pages=1, scale=0.82, offset=0 -8mm,
+		pagecommand={\thispagestyle{simple}%
+			\chapter{Questionário aplicado antes e depois da atividade}%
+			\label{apend:questionario}}
+		]{ex/questionario.pdf}
+		
+		\includepdf[pages=1, scale=0.82, offset=0 -8mm,
+		pagecommand={\thispagestyle{simple}%
+			\chapter{Ficha dos monitores}%
+			\label{apend:monitores}}
+		]{ex/monitores.pdf}
+	\end{apendicesenv}
 	
 	\bibliography{referencias}
 	
